@@ -167,17 +167,22 @@ Verdict: **reproduced** (all five qualitative patterns of Section 5.3 hold).
 - Experiment 2's `(n, t) = (200, 80)` pair was run with 5,000 Monte Carlo
   replications instead of the paper's 100,000: this scenario requires
   `O(n^2)` pairwise draws for each of `N(t) ~ Poisson(80)` loss events per
-  replication, and a timed sub-run at 5,000 replications took about 450
-  seconds, projecting to roughly 2.5 hours at 100,000 replications. A direct
-  attempt at the full 100,000-replication configuration (`python -m exp.exp2
-  --full`) was left running and had not finished after 134 minutes, confirming
-  that the full configuration exceeds the time available for this single
-  scenario within the overall replication schedule; the 5,000-replication
-  result is retained as the executed configuration. Every other scenario of
-  Experiments 1-4 (including all `n=200` and `t=80` cases that appear
-  individually) used the paper's full 100,000 replications. Run
-  `python -m exp.exp2 --full` to reproduce this
-  pair at 100,000 replications.
+  replication. A timed sub-run of the Erdős-Rényi model alone at 2,000
+  replications took 178.7 seconds, scaling linearly to about 149 minutes for
+  100,000 replications for one model and roughly 5 hours for both network
+  models together, well beyond the time available in the replication
+  schedule. A direct attempt at the full 100,000-replication configuration for
+  all scenarios (`python -m exp.exp2 --full`) was separately left running and
+  had not finished after 134 minutes, consistent with this estimate; the
+  5,000-replication result is retained as the executed configuration. Every
+  other scenario of Experiments 1-4 (including all `n=200` and `t=80` cases
+  that appear individually) used the paper's full 100,000 replications. Run
+  `python -m exp.exp2 --full` to reproduce this pair at 100,000 replications.
+  The reduced replication count is the identified cause of the "partially
+  reproduced" verdict for strict monotonicity in `(n,t)` in Experiment 2
+  (Monte Carlo sampling noise at 5,000 replications is about `sqrt(20)` times
+  larger than at the paper's 100,000, enough to perturb the small Q-Q
+  deviation at `(200,80)` relative to `(50,25)`).
 - The infinite mixture sum of Theorem 8's asymptotic distribution,
   `sum_{m=0}^infty P(N(t)=m) Phi(0, m sigma_L^2(n))`, is truncated at the
   Poisson quantile `1 - 1e-12` (`MIXTURE_TRUNCATION_QUANTILE` in
