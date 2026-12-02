@@ -168,11 +168,15 @@ Verdict: **reproduced** (all five qualitative patterns of Section 5.3 hold).
   replications instead of the paper's 100,000: this scenario requires
   `O(n^2)` pairwise draws for each of `N(t) ~ Poisson(80)` loss events per
   replication, and a timed sub-run at 5,000 replications took about 450
-  seconds, projecting to roughly 2.5 hours at 100,000 replications — more
-  than the time available for this single scenario within the overall
-  replication schedule. Every other scenario of Experiments 1-4 (including
-  all `n=200` and `t=80` cases that appear individually) used the paper's full
-  100,000 replications. Run `python -m exp.exp2 --full` to reproduce this
+  seconds, projecting to roughly 2.5 hours at 100,000 replications. A direct
+  attempt at the full 100,000-replication configuration (`python -m exp.exp2
+  --full`) was left running and had not finished after 134 minutes, confirming
+  that the full configuration exceeds the time available for this single
+  scenario within the overall replication schedule; the 5,000-replication
+  result is retained as the executed configuration. Every other scenario of
+  Experiments 1-4 (including all `n=200` and `t=80` cases that appear
+  individually) used the paper's full 100,000 replications. Run
+  `python -m exp.exp2 --full` to reproduce this
   pair at 100,000 replications.
 - The infinite mixture sum of Theorem 8's asymptotic distribution,
   `sum_{m=0}^infty P(N(t)=m) Phi(0, m sigma_L^2(n))`, is truncated at the
